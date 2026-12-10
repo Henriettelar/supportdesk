@@ -3,7 +3,7 @@ import mongoose from 'mongoose';
 import morgan from 'morgan';
 
 import ticketRouter from "./routes/ticketRouter.js";
-import employeeRouter from "./routes/employeeRouter.js";
+import assignmentRouter from "./routes/assignmentRouter.js";
 
 import { errorHandler } from "./middlewares/errorHandler.js";
 
@@ -14,8 +14,8 @@ const app = express();
 app.use(morgan('dev'));
 app.use(express.json());
 
-app.use('/api/ticket', ticketRouter);
-app.use('/api/employee', employeeRouter);
+app.use('/api/tickets', ticketRouter);
+app.use('/api/assignments', assignmentRouter);
 
 app.use(errorHandler);
 

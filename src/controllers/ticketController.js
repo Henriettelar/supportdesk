@@ -10,11 +10,26 @@ export async function createTicket(req, res, next) {
 }
 
 export async function updateTicket(req, res, next) {
-
+    try {
+        const ticket = await ticketService.updateTicket(req.params.ticketId, req.body);
+        if (!ticket) {
+            const error = new Error('Supportsagen blev ikke fundet');
+            error.status = 404;
+            throw error;
+        }
+        res.status(200).json(ticket);
+    } catch (error) {
+        next(error);
+    }
 }
 
 export async function getAllTickets(req, res, next) {
-
+    try {
+        const tickets = await ticketService.getAllTickets();
+        res.status(200).json(tickets);
+    } catch (error) {
+        next(error);
+    }
 }
 
 export async function getTicketById(req, res, next) {
