@@ -8,7 +8,7 @@ import employeeRouter from "./routes/employeeRouter.js";
 import { errorHandler } from "./middlewares/errorHandler.js";
 
 //Forbindelse til mongoDB
-await mongoose.connect(process.env.MONGODB_URI || 'mongodb://127.0.0.1:27017:supportdeskDB', { serverSelectionTimeoutMS: 5000});
+await mongoose.connect(process.env.MONGODB_URI || 'mongodb://127.0.0.1:27017/supportdeskDB', { serverSelectionTimeoutMS: 5000});
 
 const app = express();
 app.use(morgan('dev'));
